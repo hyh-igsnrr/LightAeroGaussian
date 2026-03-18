@@ -1,0 +1,9 @@
+"root": G:\zhangzl\LAG_code_test\scene_partition\1.0
+"json_file_path": G:\zhangzl\LAG_code_test\scene_partition\1.0\transforms_train.json
+"npy_file_path": G:\zhangzl\LAG_code_test\scene_partition\1.0\indexed_flight_paths.npy
+"primary_secondary_axis": {5.5:["x","y"],3.0:["x","y"],2.5:["y","x"]}
+"height_axis": "z"
+x_blocks: 3
+y_blocks: 3
+images_index_expend: 4
+flight_path_expend: 4
