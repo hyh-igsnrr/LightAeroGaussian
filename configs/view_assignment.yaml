@@ -17,4 +17,5 @@ expand_ratio: 0.0
 ratio_a: 0.15
 ratio_b: 0.15
 ratio_c: 0.15
-save_proj_image: True
+save_proj_image: False
+colmap_path: D:\zhangzl\app\colmap-x64-windows-cuda\bin

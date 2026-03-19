@@ -53,7 +53,7 @@ conda activate LightAeroGaussian
 
 Divide the scene by camera position(station position or gps position) with the following command.
 
-```shell
+```
 python scene_partition.py [arguments]
 ```
 
@@ -61,7 +61,33 @@ python scene_partition.py [arguments]
 
 Assign relevant perspectives to each block with the following command.
 
-```shell
+```
 python view_assignment.py [arguments]
+```
+
+### 4. Training
+
+You can use the [vanilla_3DGS](https://github.com/graphdeco-inria/gaussian-splatting).
+
+```
+python train.py -s <path to COLMAP or NeRF Synthetic dataset> --eval # Train with train/test split
+```
+You can use the [Block_GS](https://github.com/SunshineWYC/BlockGaussian).
+
+```
+python train.py -c ./configs/scene_name.yaml
+```
+If you are using the point cloud provided by matrix city, please modify fetch_ply() as follows
+```
+#normals = np.vstack([vertices['nx'], vertices['ny'], vertices['nz']]).T
+normals = np.zeros_like(colors)
+```
+
+### 5. Clip and merge block results
+
+Clipping individual block reconstruction results.
+
+```
+python clip.py -c ./configs/clip_data.yaml
 ```
 

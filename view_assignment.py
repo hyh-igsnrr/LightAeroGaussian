@@ -19,7 +19,8 @@ def main(assignment_info):
         os.makedirs(output_dir, exist_ok=True)
         shutil.copyfile(os.path.join(root,"points3d.ply"), os.path.join(output_dir,"points3D.ply"))
         copy_images=assignment_info["copy_images"]
-        json2colmap.convert_and_export_txt(transforms_json, root, output_dir,copy_images)
+        colmap_path = assignment_info["colmap_path"]
+        json2colmap.convert_and_export_txt(transforms_json, root, output_dir,copy_images,colmap_path)
 
     ply_path = os.path.join(root,r"sparse\0\points3D.ply")
     save_dir = assignment_info["area_split_save_dir"]
