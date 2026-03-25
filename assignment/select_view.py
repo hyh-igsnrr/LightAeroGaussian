@@ -1,4 +1,3 @@
-import numpy as np
 import os
 import shutil
 from jaxtyping import Float32
@@ -13,6 +12,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 import json
+
 class CameraState(object):
     fov: float
     aspect: float
@@ -76,7 +76,30 @@ def visualize_points_on_image(image_path, points_in_image):
     # image.show()
     return image
 
-def main(intri_path,ext_path,images_path,pcd_path,ext,intri,result_path,ratio_a,ratio_b,ratio_c,save_proj_image):
+def generate_block_info_json(images_partition_result, points, file_path,result_path,bbx_path):
+    views_ids = list(images_partition_result.keys())
+    num_views = len(images_partition_result)
+    num_pts = len(points)
+    block_pcd_filepath = os.path.abspath(file_path)
+
+    with open(bbx_path, 'r') as f:
+        bbx_info = json.load(f)
+
+    block_info = {
+        "bbx":bbx_info["bbx"],
+        "bbx_expand":bbx_info["bbx_expand"],
+        "num_views": num_views,
+        "num_pts": num_pts,
+        "scene_scale": 1.0,
+        "block_pcd_filepath": block_pcd_filepath,
+        "views_id": views_ids
+    }
+
+    json_path = os.path.join(result_path, "block_info.json")
+    with open(json_path, 'w') as f:
+        json.dump(block_info, f, indent=2, ensure_ascii=False)
+
+def main(intri_path,ext_path,images_path,pcd_path,ext,intri,result_path,ratio_a,ratio_b,ratio_c,save_proj_image,bbx_path):
     pcd = o3d.io.read_point_cloud(pcd_path)
     sparse_path = result_path +  "/sparse/0"
     os.makedirs(sparse_path, exist_ok=True)
@@ -170,27 +193,9 @@ def main(intri_path,ext_path,images_path,pcd_path,ext,intri,result_path,ratio_a,
         write_images_text(result,ext_dst_file)
         ply_dst_file =sparse_path+"/points3D.ply"
         shutil.copy(pcd_path, ply_dst_file)
-        print("move train images to ",sparse_path)
-        generate_block_info_json(result, points, pcd_path,result_path)
-
-
-
-def generate_block_info_json(images_partition_result, points, file_path,result_path):
-    views_ids = list(images_partition_result.keys())
-    num_views = len(images_partition_result)
-    num_pts = len(points)
-    block_pcd_filepath = os.path.abspath(file_path)
-
-    block_info = {
-        "views_id": views_ids,
-        "num_views": num_views,
-        "num_pts": num_pts,
-        "scene_scale": 1.0,
-        "block_pcd_filepath": block_pcd_filepath
-    }
-    json_path = os.path.join(result_path, "block_info.json")
-    with open(json_path, 'w') as f:
-        json.dump(block_info, f, indent=2, ensure_ascii=False)
+        print("write colmap format train data to ",sparse_path)
+        generate_block_info_json(result, points, pcd_path,result_path,bbx_path)
+        print("write blockgaussian format train data (block_info.json) to ",os.path.join(result_path, "block_info.json"))
 
 if __name__ == '__main__':
     pass

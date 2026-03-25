@@ -1,0 +1,5 @@
+render_img_path: G:\zhangzl\LAG_code_test\metrics\rendered
+render_img_type: png
+gt_img_path: G:\zhangzl\LAG_code_test\metrics\gt
+gt_img_type: jpg
+save_path: G:\zhangzl\LAG_code_test\metrics

@@ -79,9 +79,3 @@ if __name__ == "__main__":
     use ply of aabb
     """
     pass
-    # for i in [9]:
-    #     ply_path = r"G:\zhangzl\20260121\ours-blockgs\sciart\result_bz4\block_init_pcd\{}.ply".format(i)
-    #     gs_path = r"G:\zhangzl\20260121\ours-blockgs\sciart\result_bz4\point_cloud\{}\point_cloud_60000.ply".format(i)
-    #     save_path = r"G:\zhangzl\20260121\ours-blockgs\sciart\result_bz4\point_cloud_postfix"
-    #     result_name="point_cloud_{}".format(ply_path.split("\\")[-1])
-    #     extract_ply_bounds_and_clip_gs(ply_path, gs_path, save_path,result_name)

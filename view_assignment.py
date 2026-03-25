@@ -75,8 +75,9 @@ def main(assignment_info):
             except:
                 pass
             pcd_path=os.path.join(assignment_info["area_split_save_dir"], i)
+            bbx_path=os.path.join(assignment_info["area_split_save_dir"], i.replace(".ply", ".json"))
             select_view.main(intri_path,ext_path,images_path,pcd_path,ext,intri,result_path,\
-                             ratio_a,ratio_b,ratio_c,save_proj_image)
+                             ratio_a,ratio_b,ratio_c,save_proj_image,bbx_path)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Reconstruction Process of View-based Gaussian Splating.")

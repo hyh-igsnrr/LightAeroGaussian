@@ -54,7 +54,7 @@ conda activate LightAeroGaussian
 Divide the scene by camera position(station position or gps position) with the following command.
 
 ```
-python scene_partition.py [arguments]
+python scene_partition.py -c ./configs/scene_partition.yaml
 ```
 
 ### 3. View assignment
@@ -62,7 +62,14 @@ python scene_partition.py [arguments]
 Assign relevant perspectives to each block with the following command.
 
 ```
-python view_assignment.py [arguments]
+python view_assignment.py -c ./configs/view_assignment.yaml
+```
+
+We generate the colmap format and block_gaussian format result to train gaussian model. 
+If you want to use [Block_GS](https://github.com/SunshineWYC/BlockGaussian), you need merge some block_gaussian format result:
+
+```
+python utils/merge_block_gaussian.py -c ../configs/merge_block_gaussian.yaml
 ```
 
 ### 4. Training
@@ -83,11 +90,30 @@ If you are using the point cloud provided by matrix city, please modify fetch_pl
 normals = np.zeros_like(colors)
 ```
 
-### 5. Clip and merge block results
+### 5. Clip block results
 
 Clipping individual block reconstruction results.
 
 ```
 python clip.py -c ./configs/clip_data.yaml
 ```
+### 6. Build LoD data
+
+Firstly, use [light_GS](https://github.com/VITA-Group/LightGaussian)
+```
+git clone the code
+copy our_code/lod/lightgaussian
+cd lightgaussian_main
+Paste to replace the old files
+conda activate lightgaussian
+python run_prune_finetune.py
+```
+
+Secondly, building LoD data.
+
+```
+python build_lod.py -c ./configs/build_lod.yaml
+```
+
+
 
