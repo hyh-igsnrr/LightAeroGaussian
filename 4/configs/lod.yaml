@@ -1,7 +1,0 @@
-root: G:\zhangzl\LAG_code_test\lightgs\1
-lod_percent: [0.5,0.25,0.125,0.0625,0.03125]
-result_path: G:\zhangzl\LAG_code_test\lightgs\result\gs_pt
-gs_ply_name: "split_by_box.ply"
-index_txt_name: "index.txt"
-ptfile_result_path: G:\zhangzl\LAG_code_test\lightgs\result
-index_txt_dict: {"lod1":"lod_delete_percent0.5","lod2":"lod_delete_percent0.75","lod3":"lod_delete_percent0.875","lod4":"lod_delete_percent0.9375","lod5":"lod_delete_percent0.96875"}

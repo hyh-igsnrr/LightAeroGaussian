@@ -1,6 +1,0 @@
-save_path: G:\zhangzl\LAG_code_test\merge\1
-root: G:\zhangzl\LAG_code_test\clip_data\1\data
-result_name: point_cloud_merged.ply
-sh: 3
-merge_type: "clip_result" # train_result or clip_result
-merge_iter: 30000 #only when merge_type is train_result
