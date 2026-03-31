@@ -115,5 +115,12 @@ Secondly, building LoD data.
 python build_lod.py -c ./configs/build_lod.yaml
 ```
 
+## Render views
+
+To render the views of datasets or with given camera params.
+```
+python render_views.py -c ./configs/render_views.yaml
+```
+
 
 
