@@ -1,0 +1,6 @@
+gspt_data_path: D:\zhangzl\data\train_data\big_city_v2\gs_pt
+bbox_data_path: D:\zhangzl\data\train_data\big_city_v2
+json_folder: D:\zhangzl\code\3dgs_tool_baseviser\main\LightAeroGaussian\render\render_json
+use_LoD: True
+save_images: True
+result_path: D:\zhangzl\code\3dgs_tool_baseviser\main\LightAeroGaussian\render\renders_result
