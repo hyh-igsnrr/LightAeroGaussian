@@ -41,7 +41,6 @@ def main(metrics_info):
     ssim_dict={}
     psnrs_dict={}
     lpipss_dict={}
-
     for i in render_img_list:
         render_image=os.path.join(render_img_path,i)
         gt_image=os.path.join(gt_img_path,i.replace(metrics_info["render_img_type"],metrics_info["gt_img_type"]))

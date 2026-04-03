@@ -1,4 +1,5 @@
 import json
+
 import numpy as np
 from LightAeroGaussian.submodules.seele.scene.gaussian_model import GaussianStreamManager
 from LightAeroGaussian.utils.prepare_gs import read_gs_data
@@ -9,14 +10,14 @@ from gsplat.rendering import rasterization
 import math
 import torch
 
-class Camera_state: 
+class Camera_state:
     def __init__(self, c2w, width, height, camera_info):
         self.position = c2w[:3, 3]
         self.aspect = width / height
         self.fov = camera_info['camera_angle_x']
         self.look_at = c2w[:3, 3] + c2w[:3, 2]
 
-class Parameter: 
+class Parameter:
     '''
     Define parameter classes, including flag parameters and Gaussian parameters
     depths: depth
