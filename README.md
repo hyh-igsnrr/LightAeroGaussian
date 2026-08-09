@@ -14,9 +14,9 @@ LightAeroGaussian couples spatial partitioning with flight-strip-topology-guided
 
 ### Route Rendering Demo
 
-![Route 2 rendering demo preview](assets/videos/route2_sh3_tau1.2_preview.gif)
+[▶ Watch the original 960 × 540 MP4 demo](assets/videos/route2_sh3_tau1.2.mp4)
 
-Animated preview of Route 2 with SH3 and `tau = 1.2`.
+Route 2 rendering demo with SH3 and `tau = 1.2`.
 
 ## Method Overview
 
@@ -62,7 +62,7 @@ These values are paper results measured on the authors' data and hardware. Repro
 | `lod/` | LoD index construction and the LightGaussian integration patch |
 | `scripts/` | Command-line entry points, route generators, diagnostics, and evaluation scripts |
 | `configs/` | Example paths, pipeline settings, viewer settings, and paper camera routes |
-| `assets/` | Paper figures and the Route 2 animated preview used by this README |
+| `assets/` | Paper figures and the original Route 2 MP4 demo used by this README |
 | `docs/` | Detailed workflow, data contracts, smoke tests, troubleshooting, and viewer documentation |
 | `tests/` | Unit tests for rendering metrics, video modes, streaming assembly, and SH rendering |
 
