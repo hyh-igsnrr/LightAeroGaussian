@@ -1,5 +1,7 @@
 # LightAeroGaussian: Breaking the Scale Barrier in Large-Scale UAV Scene Reconstruction and Real-Time Rendering with 3D Gaussians
 
+[Project Page](https://hyh-igsnrr.github.io/LightAeroGaussian/)
+
 This repository contains the MatrixCity Aerial pipeline for **LightAeroGaussian**, a scalable framework for reconstructing and rendering ultra-large UAV scenes with 3D Gaussian Splatting (3DGS) on commodity GPUs.
 
 LightAeroGaussian couples spatial partitioning with flight-strip-topology-guided and contribution-aware view assignment for consistent block-wise optimization, and further adopts an index-driven hierarchical representation to avoid redundant multi-scale storage, thereby supporting scalable streaming-based rendering within a bounded VRAM budget. In the paper, the complete system reconstructs a **25.3 km²** aerial scene from **51,632 images**, containing **261.38 million Gaussians**, and renders it on a single NVIDIA RTX 4090 (24 GB).
