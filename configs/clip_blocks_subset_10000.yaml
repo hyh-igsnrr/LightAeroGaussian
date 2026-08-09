@@ -1,0 +1,30 @@
+﻿paths_config: configs/paths.yaml
+
+# Clip trained vanilla 3DGS blocks back to their block-owned region.
+
+clip_blocks:
+  train_blocks_root: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks_subset
+  train_outputs_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain_clipped
+  block_glob: block_*
+  iteration: 10000
+  result_name: split_by_box.ply
+  summary_name: clip_blocks_summary.json
+
+  # ply_aabb is the most conservative. ply_convex_hull clips by the projected
+  # block point cloud hull on the selected plane. ply_concave_hull additionally
+  # requires alphashape and is closer to the original LightAeroGaussian option.
+  clip_type: ply_convex_hull
+  mode: xy_poly
+  alpha: 0.5
+  padding: 0.0
+
+  limit:
+  only:
+  dry_run: false
+
+
+
+
+
+

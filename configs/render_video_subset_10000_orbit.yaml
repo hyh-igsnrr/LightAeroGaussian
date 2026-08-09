@@ -1,0 +1,62 @@
+paths_config: configs/paths.yaml
+
+# Render a generated route once, record realtime-style frame metrics, and export MP4.
+
+render_video:
+  lod_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000_render_video
+
+  lod_info_name: lod_info.pt
+  fixed_lod_level:
+  lod_mode: analytical_sse
+  sse_tau_pixels: 1.2
+  geometric_error_source: block_xy_spacing
+  geometric_error_scale: 1.0
+  lod_fov_override: 0.1
+
+  force_block_ids:
+  max_frames:
+  sort_visible_by_distance: true
+  selection_fov_margin: 1.15
+  frustum_far_margin: 1.5
+
+  runtime_sh_degree: 0
+  runtime_copy_chunk_rows: 1000000
+  copy_cluster_to_ram: true
+
+  background: [0.2352, 0.2588, 0.3215]
+  radius_clip: 0.0
+  device: cuda
+  async_preload: false
+  profile: false
+
+  camera:
+    source_type: orbit
+    name: orbit
+    output_path: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000_render_video/camera_paths/orbit.json
+    center: [2.0, 2.0, 2.5]
+    radius: 0.0
+    height_offset: 0.0
+    yaw_start_deg: 0
+    yaw_end_deg: 360
+    num_frames: 360
+    intrinsics:
+      camera_angle_x: 0.7853981852531433
+      fl_x: 2317.6449482429634
+      fl_y: 2317.6449482429634
+      cx: 960.0
+      cy: 540.0
+      w: 1920
+      h: 1080
+
+  metrics:
+    fps_average_window: 30
+
+  images_dir: images
+  summary_name: render_video_summary.json
+  video:
+    enabled: true
+    path: video/render_video.mp4
+    video_fps: 40
+    overlay: true
+    fps_field: interactive_fps_avg

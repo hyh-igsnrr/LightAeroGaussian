@@ -1,0 +1,21 @@
+# Core pipeline dependencies. Install PyTorch with the CUDA build that matches
+# the target machine before installing the remaining packages.
+numpy
+pyyaml
+plyfile
+pillow
+opencv-python
+matplotlib
+tqdm
+numba
+
+# Offline/realtime LoD rendering.
+gsplat
+viser
+
+# LightGaussian importance-scoring patch dependencies. The complete
+# LightGaussian checkout may require additional pinned dependencies from its
+# own repository.
+torch
+torchvision
+icecream

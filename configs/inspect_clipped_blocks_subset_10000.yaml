@@ -1,0 +1,38 @@
+﻿paths_config: configs/paths.yaml
+
+# Inspect clipped subset outputs before LoD construction.
+
+inspect_clipped_blocks:
+  train_blocks_root: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks_subset
+  clipped_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain_clipped
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain_clipped_inspect
+  block_glob: block_*
+  clipped_ply_name: split_by_box.ply
+
+  merge_ply:
+    enabled: true
+    output_name: merged_clipped.ply
+
+  block_boxes:
+    enabled: true
+    output_name: block_boxes.png
+    title: MatrixCity subset clipped blocks
+    sample_points_per_block: 5000
+    point_size: 0.15
+    point_alpha: 0.12
+    label_blocks: true
+    figsize: [12, 10]
+    dpi: 180
+
+  logs:
+    summary_name: inspect_clipped_blocks_summary.json
+    per_block_name: inspect_log.json
+
+  limit:
+  only:
+
+
+
+
+
+

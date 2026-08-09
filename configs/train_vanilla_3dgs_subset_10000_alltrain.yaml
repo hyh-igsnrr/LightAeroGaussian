@@ -1,0 +1,28 @@
+﻿paths_config: configs/paths.yaml
+
+# Batch train the 4x4 MatrixCity subset generated under train_blocks_subset.
+
+paths:
+  gaussian_splatting_root: ${gaussian_splatting_root}
+
+train_batch:
+  train_blocks_root: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks_subset
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain
+  block_glob: block_*
+  iterations: 10000
+  test_iterations: [10000]
+  save_iterations: [10000]
+  checkpoint_iterations: [10000]
+  eval: false
+  disable_viewer: true
+  limit:
+  start_after:
+  only:
+  dry_run: false
+  force: false
+
+
+
+
+
+

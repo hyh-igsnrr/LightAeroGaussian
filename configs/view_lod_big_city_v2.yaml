@@ -1,0 +1,186 @@
+paths_config: configs/paths.yaml
+
+# Realtime viewer config for a complete MatrixCity Big LoD scene.
+#
+# Run from the pipeline directory:
+#   python -u scripts/view_lod.py -c configs/view_lod_big_city_v2.yaml
+#
+# If launching through conda run, use:
+#   conda run --no-capture-output -n LightAeroGaussian python -u scripts/view_lod.py -c configs/view_lod_big_city_v2.yaml
+
+render_lod:
+  # LoD root. The directory must contain:
+  #   cluster_gaussians.dat
+  #   cluster_gaussians_info.json
+  #   lod_info.pt
+  #   boxs_vertex.npy
+  #   centers.json
+  lod_root: ${lod_root}/big_city_v2
+  lod_info_name: lod_info.pt
+
+  # Optional camera JSON for the initial viewer pose. Leave empty to start from
+  # an overview pose computed from the scene bounds.
+  camera_json:
+
+  # Force every visible block to one LoD level when set, e.g. lod5 for a safe
+  # coarse debug view or lod1/lod0 for a high-quality stress test.
+  # Leave empty to enable dynamic LoD selection through lod_mode.
+  fixed_lod_level:
+
+  # Dynamic LoD selection mode used only when fixed_lod_level is empty.
+  # Supported values:
+  #   analytical_sse      Paper-aligned rule:
+  #                       rho_l = delta_l * H / (2*d*tan(phi/2)).
+  #                       It selects the coarsest LoD whose projected error is
+  #                       no larger than sse_tau_pixels.
+  #   analytical_sse_content_weighted
+  #                       Analytical SSE with a per-block content weight from
+  #                       content_weighted_sse. Low-content blocks are less
+  #                       aggressively promoted to fine LoDs.
+  lod_mode: analytical_sse
+
+  # Analytical SSE controls. Larger sse_tau_pixels accepts coarser LoD and
+  # usually improves FPS; smaller values choose finer LoD and sharper images.
+  sse_tau_pixels: 0.2
+  # Estimate delta_l from each block's XY footprint and candidate LoD Gaussian
+  # count. Alternative: block_diagonal_spacing.
+  geometric_error_source: block_xy_spacing
+  geometric_error_scale: 1.0
+
+  content_weighted_sse:
+    enabled: true
+    reference_lod_level: lod0
+    reference_count_quantile: 0.5
+    alpha: 0.5
+    min_weight: 0.1
+    max_weight: 1.0
+
+  # Optional FOV override used only for LoD selection. Smaller values make the
+  # selector more conservative and tend to request finer LoD.
+  lod_fov_override:
+
+  # Block selection. Visible blocks are selected by frustum/box intersection.
+  sort_visible_by_distance: false
+  # Expands the selection FOV to reduce missing edge blocks while navigating.
+  selection_fov_margin: 1.0
+  # Use CUDA for frustum/block SAT intersection. Set false to benchmark the
+  # CPU path or avoid numba CUDA launch overhead on small scenes.
+  sat_use_gpu: true
+  # Far plane for block selection is computed every frame from the camera
+  # position to the scene bounds. This margin expands that auto distance.
+  frustum_far_margin: 1.5
+
+  # Runtime feature loading. runtime_sh_degree=0 keeps only xyz, scale,
+  # rotation, DC color, and opacity, which reduces per-Gaussian feature width
+  # compared with the full SH table.
+  device: cuda
+  runtime_sh_degree: 0
+  runtime_copy_chunk_rows: 1000000
+  # Reuse compact runtime cache if it exists.
+  runtime_cache: true
+  # Build compact runtime cache if missing or invalid.
+  build_runtime_cache: true
+  # Keep false for full MatrixCity Big scenes. The complete cluster file can be
+  # tens of GiB, and copying even truncated runtime features into RAM can be
+  # expensive during viewer startup.
+  copy_cluster_to_ram: true
+
+  # Rendering and initial camera behavior.
+  background: [0.2352, 0.2588, 0.3215]
+  radius_clip: 0.0
+  initial_look_distance: 500
+  initial_fov: 0.7
+  initial_view_mode: topdown
+  initial_view_padding: 1.1
+  # Camera Route panel writes transforms_*.json files here for render_video.
+  camera_route_output_dir: ${data_root}/LightAero_MatrixCityBig_s2/render_video_path
+
+  # Viewer server and render resolution.
+  port: 8080
+  viewer_width: 1920
+  viewer_height: 1080
+  # MatrixCity transforms use camera_angle_x. Keeping the viewer on horizontal
+  # FOV makes the realtime viewer match render_video intrinsics.
+  viewer_fov_axis: x
+  # JPEG matches the legacy nerfview-based viewer and keeps browser interaction responsive.
+  viewer_image_format: jpeg
+  viewer_jpeg_quality: 100
+  # Enable detailed CUDA timing in the streamer. Keep false for normal use.
+  profile: false
+  # Realtime interaction uses async loading. While new blocks load, the viewer
+  # keeps the last complete frame instead of showing a partial frame.
+  async_preload: true
+
+  # GPU block cache used by LodStreamer. Cache entries are keyed by
+  # (block_id, lod_level), so camera motion only loads newly visible or
+  # changed-LoD blocks instead of rebuilding the whole frame selection.
+  stream_cache:
+    enabled: true
+    mode: block
+    # Target GPU cache budget. Tune this below available free VRAM; current
+    # frame blocks are protected and may temporarily exceed the target when
+    # strict_budget is false.
+    max_gpu_cache_gb: 8.0
+    # Prefer keeping blocks visible within the last N frames when evicting.
+    keep_last_visible_frames: 2
+    # Drop cache entries that have not been visible for this many frames. This
+    # keeps long interactive sessions from accumulating stale blocks.
+    evict_after_frames: 10
+    # false favors smooth interaction over a hard cache cap.
+    strict_budget: false
+
+  # Debug controls. These values are only the viewer's startup defaults; after
+  # launch, the browser Debug panel can toggle them without restarting.
+  debug:
+    # Status panel verbosity.
+    status:
+      # Minimum seconds between status panel text updates. The viewer starts in
+      # compact status mode by default; use the Debug panel to switch to the
+      # detailed status view at runtime.
+      update_interval: 0.5
+
+    # Detailed per-frame diagnostics written to a log file. The browser status
+    # panel always stays compact: FPS, Gaussian count, and GPU memory.
+    log:
+      # Enable detailed debug logging to debug.log.path.
+      enabled: true
+      # Log file path. Relative paths are resolved from the current working directory.
+      path: logs/view_lod_big_city_v2_debug.log
+      # Write per-frame timing, block count, LoD distribution, camera pose, and
+      # gather/render breakdown.
+      timing: true
+      # Write per-frame selected block bounds, gathered Gaussian bounds, and
+      # non-background image coverage.
+      bounds: true
+      # Pixel threshold used by bounds diagnostics to decide whether a rendered
+      # pixel differs from the configured background color.
+      non_bg_threshold: 0.02
+
+    # Visual debug overlays in the 3D viewer.
+    visual:
+      # Draw the whole scene bounds box.
+      scene_bounds: false
+      # Draw boxes for the currently selected/visible LoD blocks.
+      selected_boxes: false
+      # Draw all block boxes. Use carefully on large scenes because thousands
+      # of boxes can make the browser sluggish.
+      all_boxes: false
+      # Safety cap for all_boxes. If the scene has more blocks than this,
+      # all block boxes are skipped.
+      max_all_boxes: 500
+      # Draw the bounds of the gathered Gaussian tensor for the current frame.
+      gaussian_bounds: false
+      # Draw viewer navigation helpers at startup. The Debug panel can toggle
+      # both while the viewer is running.
+      camera_rotation_gizmo: true
+      world_axes: true
+      # Line widths for block boxes and selected/Gaussian boxes.
+      box_line_width: 2.0
+      selected_box_line_width: 5.0
+      # RGB colors for overlays.
+      box_color: [255, 210, 60]
+      selected_box_color: [255, 40, 40]
+      scene_bounds_color: [0, 220, 255]
+      gaussian_bounds_color: [0, 255, 90]
+
+  verbose: false

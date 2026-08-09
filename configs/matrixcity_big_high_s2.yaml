@@ -1,0 +1,87 @@
+﻿paths_config: configs/paths.yaml
+
+# Unified MatrixCity Big aerial pipeline config.
+
+paths:
+  original_train_root: ${matrixcity_root}/big_city/aerial/train
+  prepared_root: ${data_root}/LightAero_MatrixCityBig_s2
+  existing_image_root: ${matrixcity_processed_root}/images_s2
+  source_pointcloud: ${matrixcity_processed_root}/all.ply
+  gaussian_splatting_root: ${gaussian_splatting_root}
+
+matrixcity:
+  blocks:
+    - big_high_block_1
+    - big_high_block_2
+    - big_high_block_3
+    - big_high_block_4
+    - big_high_block_5
+    - big_high_block_6
+  downsample_factor: 2
+  test_stride: 0
+
+flight_path_vis:
+  sample_stride: 20
+  arrow_stride: 12
+  plot_overview: true
+
+partition:
+  output_dir_name: partition_station
+  height_axis: z
+  height_tolerance: 0.1
+  axis_mode: auto
+  strip_tolerance: 0.05
+  x_blocks: 13
+  y_blocks: 14
+  range_expand_ratio: 0.02
+  station_expand: 4
+  strip_expand: 4
+  clip_pointcloud: true
+  pointcloud_coord_scale: 100.0
+  pointcloud_expand_ratio: 0.02
+  strip_image_extension: true
+
+view_assignment:
+  output_dir_name: train_blocks
+  block_glob: block_*
+  image_mode: symlink
+  view_filter:
+    enabled: true
+    min_point_ratio: 0.15
+    min_cover_rate: 0.15
+    min_rectangle_rate: 0.15
+    min_depth: 0.0
+    metrics_cache: true
+    metrics_cache_name: view_metrics.json
+    recompute_metrics: false
+
+train_smoke:
+  block_name: block_003_r003_c000
+  output_dir_name: train_outputs_3dgs
+  iterations: 100
+  test_iterations: [100]
+  save_iterations: [100]
+  checkpoint_iterations: [100]
+  eval: true
+  disable_viewer: true
+
+train_batch:
+  train_blocks_root: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs
+  block_glob: block_*
+  output_dir_name: train_outputs_3dgs
+  iterations: 30000
+  test_iterations: [30000]
+  save_iterations: [30000]
+  checkpoint_iterations: [-1]
+  eval: false
+  disable_viewer: true
+  limit:
+  start_after:
+  only:
+  dry_run: false
+  force: false
+
+
+
+

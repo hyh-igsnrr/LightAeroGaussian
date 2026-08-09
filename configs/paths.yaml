@@ -1,0 +1,14 @@
+﻿# Global path placeholders for supplementary submission.
+#
+# Copy this file to paths_local.yaml and replace the values with local paths
+# before running the pipeline on a workstation.
+
+paths:
+  matrixcity_root: <MATRIXCITY_ROOT>
+  matrixcity_processed_root: <MATRIXCITY_PROCESSED_ROOT>
+  data_root: <DATA_ROOT>
+  gaussian_splatting_root: <GAUSSIAN_SPLATTING_ROOT>
+  lightgaussian_root: <LIGHTGAUSSIAN_ROOT>
+  lod_root: <LOD_ROOT>
+
+

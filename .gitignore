@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+outputs/
+*.log
+.pytest_cache/
+configs/paths_local.yaml
+
+# Generated MatrixCity/3DGS/LoD data should stay outside the supplementary
+# source package.
+train_blocks*/
+train_outputs*/
+lod_result*/
+lod_subset*/
+*_render*/

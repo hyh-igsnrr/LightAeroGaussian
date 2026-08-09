@@ -1,0 +1,25 @@
+﻿paths_config: configs/paths.yaml
+
+# Render a batch of frames from the 4x4 subset LoD output.
+
+render_lod:
+  lod_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000
+  camera_json: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks_subset/block_121_r009_c008/transforms_train.json
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000_render_lod1
+
+  lod_info_name: lod_info.pt
+  fixed_lod_level: lod1
+  force_block_ids:
+  max_frames:
+  frustum_far_margin: 1.5
+  background: [0.2352, 0.2588, 0.3215]
+  summary_name: render_lod_summary.json
+  save_debug_log: true
+  debug_log_name: render_debug_log.json
+  device: cuda
+
+
+
+
+
+

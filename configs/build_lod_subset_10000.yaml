@@ -1,0 +1,33 @@
+﻿paths_config: configs/paths.yaml
+
+# Build LoD data from clipped subset blocks after importance scoring.
+
+build_lod:
+  root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain_clipped
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000
+  block_glob: block_*
+
+  gs_ply_name: split_by_box.ply
+  score_name: imp_score.npz
+  index_txt_name: index.txt
+  lod_info_name: lod_info.pt
+  gs_pt_dir_name: gs_pt
+  summary_name: build_lod_summary.json
+
+  lod_percent: [0.5, 0.25, 0.125, 0.0625, 0.03125]
+  index_txt_dict:
+    lod1: lod_delete_percent0.5
+    lod2: lod_delete_percent0.75
+    lod3: lod_delete_percent0.875
+    lod4: lod_delete_percent0.9375
+    lod5: lod_delete_percent0.96875
+
+  build_cluster_data: true
+  limit:
+  only:
+
+
+
+
+
+

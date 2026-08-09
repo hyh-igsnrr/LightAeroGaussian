@@ -1,0 +1,90 @@
+﻿paths_config: configs/paths.yaml
+
+# Realtime viewer config for MatrixCity Big c14/r15 LoD output.
+# Run from pipeline_matrixcity:
+#   conda run --no-capture-output -n LightAeroGaussian python -u scripts/view_lod.py -c configs/view_lod_c14_r15.yaml
+
+render_lod:
+  lod_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_c14_r15
+  lod_info_name: lod_info.pt
+
+  camera_json:
+
+  # Start coarse so the first launch is forgiving on VRAM/startup time.
+  # Set empty for dynamic LoD, or use lod0/lod1/lod3/lod5 to force a level.
+  fixed_lod_level:
+  lod_mode: analytical_sse_content_weighted #analytical_sse
+  sse_tau_pixels: 0.8
+  geometric_error_source: block_xy_spacing
+  geometric_error_scale: 1.0
+  content_weighted_sse:
+    enabled: true
+    reference_lod_level: lod0
+    reference_count_quantile: 0.5
+    alpha: 0.5
+    min_weight: 0.01
+    max_weight: 1.0
+  lod_fov_override:
+
+  sort_visible_by_distance: false
+  selection_fov_margin: 1.0
+  sat_use_gpu: true
+  frustum_far_margin: 1.0
+
+  device: cuda
+  runtime_sh_degree: 0
+  runtime_copy_chunk_rows: 1000000
+  runtime_cache: true
+  build_runtime_cache: true
+  copy_cluster_to_ram: true
+
+  background: [0.2352, 0.2588, 0.3215]
+  radius_clip: 0.0
+  initial_look_distance: 500
+  initial_fov: 0.7
+  initial_view_mode: topdown
+  initial_view_padding: 1.1
+  camera_route_output_dir: ${data_root}/LightAero_MatrixCityBig_s2/render_video_path
+
+  port: 8080
+  viewer_width: 1920
+  viewer_height: 1080
+  viewer_fov_axis: x
+  viewer_image_format: jpeg
+  viewer_jpeg_quality: 100
+  profile: false
+  async_preload: false
+
+  stream_cache:
+    enabled: true
+    mode: block
+    max_gpu_cache_gb: 8.0
+    keep_last_visible_frames: 2
+    evict_after_frames: 10
+    strict_budget: false
+
+  debug:
+    status:
+      update_interval: 0.5
+    log:
+      enabled: false
+      path: logs/view_lod_c14_r15_debug.log
+      timing: true
+      bounds: true
+      non_bg_threshold: 0.02
+    visual:
+      scene_bounds: false
+      selected_boxes: false
+      all_boxes: false
+      max_all_boxes: 500
+      gaussian_bounds: false
+      camera_rotation_gizmo: true
+      world_axes: true
+      box_line_width: 2.0
+      selected_box_line_width: 5.0
+      box_color: [255, 210, 60]
+      selected_box_color: [255, 40, 40]
+      scene_bounds_color: [0, 220, 255]
+      gaussian_bounds_color: [0, 255, 90]
+
+  verbose: false

@@ -1,0 +1,33 @@
+﻿paths_config: configs/paths.yaml
+
+# Single-block smoke test for LightGaussian importance scoring.
+
+importance_scoring:
+  train_blocks_root: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks_subset
+  clipped_root: ${data_root}/LightAero_MatrixCityBig_s2/train_outputs_3dgs_subset_10000_alltrain_clipped
+  lightgaussian_root: ${lightgaussian_root}
+  block_glob: block_*
+  #only:
+  #  - block_121_r009_c008
+
+  start_ply_name: split_by_box.ply
+  score_name: imp_score.npz
+  temp_model_dir: lod_score_tmp
+  summary_name: importance_scoring_smoke_summary.json
+
+  iterations: 10
+  prune_iterations: [10]
+  prune_percent: 0.5
+  prune_type: v_important_score
+  sh_degree: 3
+  resolution: 1
+  eval: true
+  disable_viewer: false
+  remove_temp_model: true
+  dry_run: false
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+﻿paths_config: configs/paths.yaml
+
+# Minimal LoD rendering smoke test for the 4x4 subset.
+
+render_lod:
+  lod_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000
+  camera_json: ${data_root}/LightAero_MatrixCityBig_s2/train_blocks_subset/block_121_r009_c008/transforms_train.json
+  output_root: ${data_root}/LightAero_MatrixCityBig_s2/lod_subset_10000_render_smoke
+
+  lod_info_name: lod_info.pt
+  fixed_lod_level: lod5
+  max_frames: 2
+  frustum_far_margin: 1.5
+  background: [0.2352, 0.2588, 0.3215]
+  summary_name: render_lod_summary.json
+  save_debug_log: true
+  debug_log_name: render_debug_log.json
+  device: cuda
+
+
+
+
+
+
