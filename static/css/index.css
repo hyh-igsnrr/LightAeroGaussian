@@ -53,10 +53,10 @@ h2 { margin: 0 0 18px; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2
 .lead { margin: -8px 0 26px; color: var(--muted); text-align: center; }
 .section p { text-align: justify; }
 figure { margin: 0; }
-.feature-figure img, .demo-frame img, .card, .table-figure img { border-radius: 12px; box-shadow: 0 10px 35px rgba(25,49,75,.13); }
+.feature-figure img, .demo-frame video, .card, .table-figure img { border-radius: 12px; box-shadow: 0 10px 35px rgba(25,49,75,.13); }
 figcaption { margin-top: 18px; color: var(--muted); font-size: .94rem; line-height: 1.62; text-align: justify; }
 .demo-frame { overflow: hidden; max-width: 760px; margin: 0 auto; border-radius: 12px; background: #07131e; }
-.demo-frame img { width: 100%; }
+.demo-frame video { display: block; width: 100%; height: auto; }
 .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 .card { padding: 20px; border: 1px solid var(--line); background: #fff; }
 .card img { width: 100%; min-height: 250px; object-fit: contain; }
