@@ -202,6 +202,6 @@ If you use this code, please cite the LightAeroGaussian paper:
 
 The final BibTeX entry and publication link will be added after the paper record is publicly available.
 
-## License
+## Acknowledgements
 
-A repository license has not yet been added. Add the intended license and verify the licenses of bundled or patched third-party code before public release.
+We gratefully acknowledge the [MatrixCity](https://github.com/city-super/MatrixCity) team for making the dataset and camera trajectories publicly available. The large-scale experiments in this project use the MatrixCity Aerial-Big scene. Please follow the original dataset terms and cite the [MatrixCity paper](https://openaccess.thecvf.com/content/ICCV2023/html/Li_MatrixCity_A_Large-scale_City_Dataset_for_City-scale_Neural_Rendering_and_ICCV_2023_paper.html) when using these data.
