@@ -204,4 +204,4 @@ The final BibTeX entry and publication link will be added after the paper record
 
 ## Acknowledgements
 
-We gratefully acknowledge the [MatrixCity](https://github.com/city-super/MatrixCity) team for making the dataset and camera trajectories publicly available. The large-scale experiments in this project use the MatrixCity Aerial-Big scene. Please follow the original dataset terms and cite the [MatrixCity paper](https://openaccess.thecvf.com/content/ICCV2023/html/Li_MatrixCity_A_Large-scale_City_Dataset_for_City-scale_Neural_Rendering_and_ICCV_2023_paper.html) when using these data.
+We gratefully acknowledge the [MatrixCity](https://github.com/city-super/MatrixCity) team for making the dataset publicly available. The large-scale experiments in this project use the MatrixCity Aerial-Big scene. Please follow the original dataset terms and cite the [MatrixCity paper](https://openaccess.thecvf.com/content/ICCV2023/html/Li_MatrixCity_A_Large-scale_City_Dataset_for_City-scale_Neural_Rendering_and_ICCV_2023_paper.html) when using these data.
